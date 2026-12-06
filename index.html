@@ -179,6 +179,59 @@ body.sheet #sheetScrim{opacity:1;pointer-events:auto}body.sheet #sheet{transform
 #toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:20;transform:translateX(-50%);background:var(--pink);color:#000;font-weight:700;padding:10px 20px;border-radius:99px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
 #toast.show{opacity:1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* wall */
+.newpost{display:flex;align-items:center;gap:12px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px;text-align:right;color:var(--mute)}
+.newpost .plus{margin-right:auto;width:38px;height:38px;border-radius:12px;background:var(--pink);color:#000;display:grid;place-items:center}
+.modnote{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mute);margin:0 4px 16px}
+.modnote svg{width:16px;height:16px;color:var(--pink)}
+.post{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:14px;overflow:hidden}
+.post.pend{border-style:dashed;border-color:rgba(207,14,82,.6)}
+.ph{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.ph .who{flex:1;min-width:0}.ph b{display:block;direction:ltr;text-align:right}
+.ph small{color:var(--mute);font-size:12px}
+.ttl{color:var(--pink);font-size:12px;border:1px solid rgba(207,14,82,.4);border-radius:99px;padding:1px 8px;margin-inline-start:6px;direction:ltr;display:inline-block}
+.av2{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#000;flex:none;background-size:cover;background-position:center;direction:ltr}
+.pimg{aspect-ratio:4/3;background:#0b0b0b;display:block;width:100%;object-fit:cover}
+.pimg svg{width:100%;height:100%;display:block}
+.cap{padding:12px 14px 4px;line-height:1.7;font-size:15px}
+.pact{display:flex;gap:4px;padding:4px 8px 8px}
+.pact button{display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:10px;color:var(--mute);font-size:14px}
+.pact button.liked{color:var(--pink)}.pact button.liked svg{fill:var(--pink)}
+.pact .rep{margin-right:auto}
+.pact svg{width:20px;height:20px}
+.cmts{border-top:1px solid var(--line);padding:10px 14px;display:none}.cmts.open{display:block}
+.cmt{font-size:14px;line-height:1.6;margin-bottom:6px}.cmt b{direction:ltr;display:inline-block;margin-left:6px}
+.cform{display:flex;gap:8px;margin-top:6px}
+.cform input{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:16px}
+.cform button{color:var(--pink);font-weight:700;padding:0 8px}
+.pendbar{background:rgba(207,14,82,.12);color:var(--pink2);font-size:13px;padding:8px 14px;display:flex;gap:8px;align-items:center}
+.pendbar svg{width:16px;height:16px}
+.pick{display:flex;gap:10px;margin:14px 0}
+.pick label{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;border:1px dashed var(--line);border-radius:14px;padding:16px 8px;color:var(--mute);font-size:14px;cursor:pointer}
+.pick svg{color:var(--pink)}
+.pick input{display:none}
+.prev{border-radius:14px;overflow:hidden;margin:12px 0;display:none}.prev img{width:100%;display:block;max-height:280px;object-fit:cover}
+textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;color:inherit;resize:none}
+select{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;color:inherit;direction:ltr}
+.rulesbox{font-size:13px;color:var(--mute);line-height:1.8;background:var(--card);border-radius:12px;padding:10px 14px;margin-bottom:14px}
+/* profile */
+.pcard{background:radial-gradient(120% 80% at 50% 0%,rgba(207,14,82,.25),transparent 65%),var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 16px 18px;text-align:center;margin-top:12px}
+.bigav{width:96px;height:96px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-size:38px;font-weight:800;color:#000;border:3px solid var(--pink);background-size:cover;background-position:center;direction:ltr}
+.pcard .un{font-size:22px;font-weight:800;direction:ltr}
+.pcard .ttl{font-size:13px;margin:6px 0 0}
+.pcard .bio{color:#ddd;line-height:1.7;margin:12px auto 0;max-width:420px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.stats div{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:10px 4px}
+.stats b{display:block;font-size:20px;color:var(--pink)}.stats small{color:var(--mute);font-size:12px}
+.best{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid rgba(245,196,81,.4);border-radius:16px;padding:14px}
+.best svg{color:var(--gold);width:30px;height:30px}
+.best b{font-size:18px;direction:ltr;display:block;text-align:right}.best small{color:var(--mute)}
+.gchips{display:flex;flex-wrap:wrap;gap:8px}
+.gchips span,.gchips button{border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:14px;direction:ltr}
+.gchips button.on{background:var(--pink);border-color:var(--pink);color:#000;font-weight:700}
+.swatches{display:flex;gap:10px;justify-content:center;margin:10px 0 4px;flex-wrap:wrap}
+.swatches button{width:34px;height:34px;border-radius:50%;border:2px solid transparent}
+.swatches button.on{border-color:#fff}
 </style>
 </head>
 <body>
@@ -267,6 +320,27 @@ body.sheet #sheetScrim{opacity:1;pointer-events:auto}body.sheet #sheet{transform
     <div id="voteBox"></div>
     <p class="note" id="voteNote">صوت واحد لكل شخص</p>
   </section>
+
+  <!-- ========== Community Wall ========== -->
+  <section id="wall" class="page">
+    <h1>COMMUNITY<br>WALL<span>.</span></h1>
+    <p class="sub">صوّر لحظاتك في Twisted Labs وشاركها مع المجتمع. <span class="tag">تجريبي</span></p>
+    <button class="newpost" id="newPost"><span class="av2" id="meAv"></span>وش صار معك اليوم؟<span class="plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+    <div class="modnote"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>كل منشور يمر على المشرف قبل ما ينزل في الوول</div>
+    <div id="feed"></div>
+  </section>
+
+  <!-- ========== Profile ========== -->
+  <section id="profile" class="page">
+    <h1>PROFILE<span>.</span></h1>
+    <div class="pcard" id="pCard"></div>
+    <button class="btn ghost" id="editProfile" style="margin-top:12px">تعديل البروفايل</button>
+    <h2 class="sec">أقوى لعبة</h2>
+    <div id="pBest"></div>
+    <h2 class="sec">ألعابي</h2>
+    <div class="gchips" id="pGames"></div>
+    <p class="note">هذا عرض تجريبي، البيانات تنحفظ في جهازك بس.</p>
+  </section>
 </main>
 
 <nav class="nav">
@@ -292,11 +366,11 @@ body.sheet #sheetScrim{opacity:1;pointer-events:auto}body.sheet #sheet{transform
     <button data-go="challenges">Weekly Challenges</button>
     <button data-go="points">Points System</button>
     <button data-go="vote">Vote Next Match</button>
-    <button class="soonbtn">Community Feed</button>
+    <button data-go="wall">Community Wall</button>
   </div>
 
   <div class="lbl">Account</div>
-  <button class="mi soonbtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile<span class="soon">Soon</span></button>
+  <button class="mi" data-go="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</button>
   <button class="mi soonbtn"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg>Store<span class="soon">Soon</span></button>
 
   <div class="lbl">Help</div>
@@ -317,27 +391,28 @@ body.sheet #sheetScrim{opacity:1;pointer-events:auto}body.sheet #sheet{transform
 
 // الألعاب (حقيقية من دليل Twisted Games)
 const GAMES=[
- {id:"doors",name:"The Doors",ar:"7 غرف مترابطة",price:"49 ريال",unit:"للشخص",time:"15 دقيقة",players:"1 إلى 6 لاعبين",icon:"door",
+ {id:"doors",pts:"12 نقطة",name:"The Doors",ar:"7 غرف مترابطة",price:"49 ريال",unit:"للشخص",time:"15 دقيقة",players:"1 إلى 6 لاعبين",icon:"door",
   desc:"أسئلة بفئات يختارها الفريق قبل الدخول. الفوز بإنهاء الغرف السبع قبل نهاية الوقت."},
- {id:"escape",name:"Escape Room",ar:"3 غرف مترابطة",price:"49 ريال",unit:"للشخص",time:"20 دقيقة",players:"1 إلى 5 لاعبين",icon:"key",once:true,
+ {id:"escape",pts:"12 نقطة (مرة وحدة)",name:"Escape Room",ar:"3 غرف مترابطة",price:"49 ريال",unit:"للشخص",time:"20 دقيقة",players:"1 إلى 5 لاعبين",icon:"key",once:true,
   desc:"ثيم مرعب: تشبيك أسلاك، كودين، وأزرار. معكم لاسلكي لطلب تلميح."},
- {id:"console",name:"Console Area",ar:"أريا الكونسول",price:"20 ريال",unit:"للساعة",time:"ساعة كحد أدنى",players:"أكثر من لاعب على نفس الجهاز",icon:"pad",
+ {id:"console",pts:"5 نقاط لكل ساعة",name:"Console Area",ar:"أريا الكونسول",price:"20 ريال",unit:"للساعة",time:"ساعة كحد أدنى",players:"أكثر من لاعب على نفس الجهاز",icon:"pad",
   desc:"أجهزة PlayStation وجهاز ألعاب الطيبين القديمة. العب على أي جهاز متاح."},
- {id:"nintendo",name:"Nintendo",ar:"نينتندو",price:"من 20 ريال",unit:"",time:"ربع ساعة 20 / نص ساعة 30",players:"",icon:"switch",
+ {id:"nintendo",pts:"5 نقاط لربع الساعة، 8 لنص الساعة",name:"Nintendo",ar:"نينتندو",price:"من 20 ريال",unit:"",time:"ربع ساعة 20 / نص ساعة 30",players:"",icon:"switch",
   desc:"اختر ربع ساعة أو نص ساعة."},
- {id:"pc",name:"PC",ar:"غرفة الجيمينج سنتر",price:"10 ريال",unit:"للساعة",time:"ساعة كحد أدنى",players:"10 أجهزة",icon:"pc",
+ {id:"pc",pts:"5 نقاط لكل ساعتين",name:"PC",ar:"غرفة الجيمينج سنتر",price:"10 ريال",unit:"للساعة",time:"ساعة كحد أدنى",players:"10 أجهزة",icon:"pc",
   desc:"جهاز لكل شخص، وألعاب كثيرة وحسابات جاهزة من Twisted Minds. تقدر تاخذ يد سوني."},
- {id:"champion",name:"Champion Test",ar:"3 ألعاب",price:"39 ريال",unit:"للشخص",time:"كل لعبة مرة وحدة",players:"من عمر 10 سنوات",icon:"bolt",
+ {id:"champion",pts:"10 نقاط",name:"Champion Test",ar:"3 ألعاب",price:"39 ريال",unit:"للشخص",time:"كل لعبة مرة وحدة",players:"من عمر 10 سنوات",icon:"bolt",
   desc:"Reaction Sticks و Mind Racer و Twall."},
- {id:"drift",name:"Drift Simulator",ar:"محاكاة درفت",price:"39 ريال",unit:"لنص ساعة",time:"نص ساعة كحد أدنى",players:"من عمر 7 سنوات · 4 أجهزة",icon:"wheel",
+ {id:"drift",pts:"10 نقاط لكل نص ساعة",name:"Drift Simulator",ar:"محاكاة درفت",price:"39 ريال",unit:"لنص ساعة",time:"نص ساعة كحد أدنى",players:"من عمر 7 سنوات · 4 أجهزة",icon:"wheel",
   desc:"لعب حر، والجهاز يشيل شخص واحد."},
- {id:"formula",name:"Formula Simulator",ar:"محاكاة فورمولا",price:"55 ريال",unit:"",time:"حوالي 20 دقيقة",players:"من عمر 11 سنة · 3 أجهزة",icon:"flag",
+ {id:"formula",pts:"14 نقطة",name:"Formula Simulator",ar:"محاكاة فورمولا",price:"55 ريال",unit:"",time:"حوالي 20 دقيقة",players:"من عمر 11 سنة · 3 أجهزة",icon:"flag",
   desc:"3 أجهزة مربوطة في سباق واحد، كل جهاز لاعب. 4 جولات والفوز لأسرع لفة."}
 ];
 
 // نظام النقاط
+// نقاط كل لعبة (عادلة حسب السعر: نقطة لكل 4 ريال تقريبًا)
 const RULES=[
- ["+10","لكل لعبة تلعبها"],
+ ["≈1","نقطة لكل 4 ريال تقريبًا، يعني كل لعبة نقاطها على قد سعرها ووقتها"],
  ["+50","إذا كسرت أي ريكورد"],
  ["15–20","لكل تحدي أسبوعي (حسب التحدي)"],
  ["×1","الـ Escape Room نقاطها تنحسب مرة وحدة بس لكل لاعب"]
@@ -437,7 +512,7 @@ function openGame(id){
    ${g.players?`<div class="fact wide"><small>اللاعبين</small><b>${g.players}</b></div>`:""}
   </div>
   <p class="desc">${g.desc}</p>
-  <div class="ptsbox">تكسب <b>+10 نقاط</b> لما تلعبها، و<b>+50</b> إذا كسرت الريكورد.${g.once?"<br>نقاط هذي اللعبة تنحسب <b>مرة وحدة بس</b>.":""}</div>
+  <div class="ptsbox">نقاط هذي اللعبة: <b>${g.pts}</b>، و<b>+50</b> إذا كسرت الريكورد.${g.once?"<br>نقاط هذي اللعبة تنحسب <b>مرة وحدة بس</b>.":""}</div>
   <p class="note">لتسجيل نقاطك امسح الباركود اللي عند اللعبة بعد ما تخلص.</p>`;
  document.body.classList.add("sheet");
  history.replaceState(null,"","#game="+id);
@@ -462,7 +537,7 @@ function renderLB(){
 renderLB();
 const ruleHTML=RULES.map(r=>`<div class="rule"><span class="v">${r[0]}</span><p>${r[1]}</p></div>`).join("");
 $("#rulesShort").innerHTML=ruleHTML;
-$("#rulesFull").innerHTML=ruleHTML+`<div class="rule"><span class="v">#</span><p>بروفايلك يحسب عدد الألعاب اللي لعبتها</p></div>`;
+$("#rulesFull").innerHTML=ruleHTML+`<h2 class="sec">نقاط كل لعبة</h2>`+GAMES.map(g=>`<div class="rule"><span class="v" style="font-size:14px">${g.name}</span><p>${g.pts}</p></div>`).join("")+`<div class="rule"><span class="v">#</span><p>بروفايلك يحسب عدد الألعاب اللي لعبتها</p></div>`;
 $("#flowTl").innerHTML=[
  ["1","خلّص اللعبة"],
  ["2","امسح الباركود اللي عند اللعبة وسجّل نتيجتك"],
@@ -502,6 +577,104 @@ function renderVote(){
 }
 $("#voteBox").onclick=e=>{const o=e.target.closest(".opt");if(!o||myVote!==null)return;myVote=+o.dataset.i;VOTE[myVote][2]++;renderVote()};
 renderVote();
+
+/* --- profile --- */
+const VGAMES=["Overwatch","Valorant","EA FC","Fortnite","Rocket League","Call of Duty","League of Legends","Apex Legends","Street Fighter","Tekken","Minecraft","PUBG"];
+const TITLES=["Rookie","Pro Player","Brain Boss","Escape Master","Speed Demon","Drift King","Tryhard","Support Main","Clutch King"];
+const COLORS=["#cf0e52","#f5c451","#4fd1c5","#7c8cff","#ff8a3d","#b6f36b"];
+let ME={user:"player",title:"Rookie",bio:"",games:[],best:"",color:"#cf0e52",img:""};
+try{const sv=JSON.parse(localStorage.getItem("tl_profile")||"null");if(sv)ME={...ME,...sv}}catch(e){}
+const saveMe=()=>{try{localStorage.setItem("tl_profile",JSON.stringify(ME))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const avStyle=(u)=>u.img?`style="background-image:url('${u.img}')"`:`style="background:${u.color}"`;
+const avTxt=u=>u.img?"":esc(u.user[0]||"?").toUpperCase();
+function renderProfile(){
+ $("#pCard").innerHTML=`<div class="bigav" ${avStyle(ME)}>${avTxt(ME)}</div>
+  <div class="un">@${esc(ME.user)}</div><span class="ttl">${esc(ME.title)}</span>
+  <p class="bio">${ME.bio?esc(ME.bio):'<span style="color:var(--mute)">اكتب نبذة عنك من "تعديل البروفايل"</span>'}</p>
+  <div class="stats"><div><b>0</b><small>نقاطي</small></div><div><b>0</b><small>ألعاب لعبتها</small></div><div><b>${POSTS.filter(p=>p.mine).length}</b><small>منشوراتي</small></div></div>`;
+ $("#pBest").innerHTML=ME.best?`<div class="best"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6"/></svg><div><b>${esc(ME.best)}</b><small>اللعبة اللي أنا قوي فيها</small></div></div>`:`<div class="empty">ما اخترت أقوى لعبة للحين</div>`;
+ $("#pGames").innerHTML=ME.games.length?ME.games.map(g=>`<span>${esc(g)}</span>`).join(""):`<div class="empty" style="width:100%">أضف الألعاب اللي تلعبها</div>`;
+ $("#meAv").setAttribute("style",avStyle(ME).slice(7,-1));$("#meAv").textContent=avTxt(ME);
+}
+$("#editProfile").onclick=()=>{
+ let d={...ME,games:[...ME.games]};
+ $("#sheetBody").innerHTML=`<h2>EDIT PROFILE</h2><div class="ar">عدّل بياناتك</div>
+  <div style="text-align:center;margin-top:16px"><div class="bigav" id="eAv"></div>
+   <label class="btn ghost" style="display:inline-block;width:auto;padding:8px 16px;font-size:14px;cursor:pointer">تغيير الصورة<input type="file" accept="image/*" id="eImg" hidden></label>
+   <div class="swatches" id="eSw">${COLORS.map(c=>`<button style="background:${c}" data-c="${c}" aria-label="لون"></button>`).join("")}</div></div>
+  <div class="field"><label>اليوزر</label><input id="eUser" class="en" maxlength="16" value="${esc(d.user)}"></div>
+  <div class="field"><label>اللقب</label><select id="eTitle">${TITLES.map(t=>`<option${t===d.title?" selected":""}>${t}</option>`).join("")}</select></div>
+  <div class="field"><label>البايو (<span id="bioN"></span>/120)</label><textarea id="eBio" rows="3" maxlength="120" placeholder="عرّف بنفسك...">${esc(d.bio)}</textarea></div>
+  <div class="field"><label>الألعاب اللي تلعبها</label><div class="gchips" id="eGames">${VGAMES.map(g=>`<button data-g="${g}" class="${d.games.includes(g)?"on":""}">${g}</button>`).join("")}</div></div>
+  <div class="field"><label>أقوى لعبة لك</label><select id="eBest"></select></div>
+  <button class="btn" id="eSave">حفظ</button>`;
+ const av=()=>{$("#eAv").setAttribute("style",avStyle(d).slice(7,-1));$("#eAv").textContent=d.img?"":(d.user[0]||"?").toUpperCase();$$("#eSw button").forEach(b=>b.classList.toggle("on",!d.img&&b.dataset.c===d.color))};
+ const best=()=>{$("#eBest").innerHTML=`<option value="">اختر من ألعابك</option>`+d.games.map(g=>`<option${g===d.best?" selected":""}>${g}</option>`).join("")};
+ const bn=()=>$("#bioN").textContent=$("#eBio").value.length;
+ av();best();bn();
+ $("#eUser").oninput=e=>{d.user=e.target.value.replace(/\s/g,"");av()};
+ $("#eBio").oninput=bn;
+ $("#eSw").onclick=e=>{const b=e.target.closest("button");if(!b)return;d.color=b.dataset.c;d.img="";av()};
+ $("#eImg").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=200;const k=Math.max(200/im.width,200/im.height);c.getContext("2d").drawImage(im,(200-im.width*k)/2,(200-im.height*k)/2,im.width*k,im.height*k);d.img=c.toDataURL("image/jpeg",.8);av()};im.src=r.result};r.readAsDataURL(f)};
+ $("#eGames").onclick=e=>{const b=e.target.closest("button");if(!b)return;const g=b.dataset.g;d.games=d.games.includes(g)?d.games.filter(x=>x!==g):[...d.games,g];b.classList.toggle("on");if(!d.games.includes(d.best))d.best="";best()};
+ $("#eSave").onclick=()=>{d.user=d.user||"player";d.title=$("#eTitle").value;d.bio=$("#eBio").value.trim();d.best=$("#eBest").value;ME=d;saveMe();renderProfile();renderFeed();closeSheet();toast("انحفظ البروفايل")};
+ document.body.classList.add("sheet");
+};
+
+/* --- community wall --- */
+function scene(h1,h2,label){return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" style="stroke:none;direction:ltr"><defs><linearGradient id="g${h1}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${h1},70%,22%)"/><stop offset="1" stop-color="hsl(${h2},80%,8%)"/></linearGradient></defs><rect width="400" height="300" fill="url(#g${h1})"/><circle cx="310" cy="70" r="90" fill="hsl(${h1},90%,55%)" opacity=".18"/><rect x="40" y="170" width="320" height="90" rx="14" fill="#000" opacity=".35"/><text x="200" y="225" fill="#fff" font-family="Tajawal" font-weight="800" font-size="26" text-anchor="middle" opacity=".9">${label}</text></svg>`}
+let POSTS=[
+ {user:"Nova",title:"Speed Demon",color:"#7c8cff",time:"قبل ساعة",cap:"أسرع لفة لي في الفورمولا اليوم! مين يقدر يكسرها؟",scene:scene(340,280,"Formula Simulator"),likes:24,cm:[["Raad","والله لأكسرها بكرة"]]},
+ {user:"Lulu",title:"Escape Master",color:"#f5c451",time:"قبل 3 ساعات",cap:"طلعنا من الـ Escape Room قبل الوقت بدقيقتين",scene:scene(10,330,"Escape Room"),likes:41,cm:[]},
+ {user:"Raad",title:"Brain Boss",color:"#4fd1c5",time:"أمس",cap:"الشلة كاملة في The Doors",scene:scene(200,250,"The Doors"),likes:17,cm:[["Mira","ننتظركم الويكند الجاي"]]}
+];
+const pendSvg='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+function renderFeed(){
+ $("#feed").innerHTML=POSTS.map((p,i)=>{const u=p.mine?ME:p;return `<article class="post${p.pend?" pend":""}" data-i="${i}">
+  ${p.pend?`<div class="pendbar">${pendSvg}بانتظار موافقة المشرف · محد يشوفه غيرك</div>`:""}
+  <div class="ph"><span class="av2" ${avStyle(u)}>${avTxt(u)}</span><span class="who"><b>${esc(u.user)}<span class="ttl">${esc(u.title)}</span></b><small>${p.time}</small></span></div>
+  <div class="pimg">${p.photo?`<img class="pimg" src="${p.photo}" alt="">`:p.scene}</div>
+  ${p.cap?`<p class="cap">${esc(p.cap)}</p>`:""}
+  ${p.pend?"":`<div class="pact">
+   <button data-a="like" class="${p.liked?"liked":""}"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>${p.likes}</button>
+   <button data-a="cmt"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>${p.cm.length}</button>
+   <button data-a="share"><svg viewBox="0 0 24 24"><path d="M4 12v7h16v-7M12 3v12M7 8l5-5 5 5"/></svg></button>
+   ${p.mine?"":`<button data-a="report" class="rep" aria-label="إبلاغ"><svg viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5"/></svg></button>`}
+  </div>
+  <div class="cmts${p.open?" open":""}">${p.cm.map(c=>`<div class="cmt"><b>${esc(c[0])}</b>${esc(c[1])}</div>`).join("")}
+   <form class="cform"><input placeholder="اكتب رد..." maxlength="140"><button>رد</button></form></div>`}
+ </article>`}).join("");
+}
+$("#feed").addEventListener("click",e=>{
+ const b=e.target.closest("[data-a]");if(!b)return;const p=POSTS[b.closest(".post").dataset.i];
+ if(b.dataset.a==="like"){p.liked=!p.liked;p.likes+=p.liked?1:-1;renderFeed()}
+ if(b.dataset.a==="cmt"){p.open=!p.open;renderFeed()}
+ if(b.dataset.a==="share"){try{navigator.clipboard.writeText(location.href.split("#")[0]+"#wall")}catch(x){}toast("انسخ رابط المنشور")}
+ if(b.dataset.a==="report")toast("وصل البلاغ للمشرف، شكرًا");
+});
+$("#feed").addEventListener("submit",e=>{e.preventDefault();const inp=e.target.querySelector("input"),t=inp.value.trim();if(!t)return;
+ const p=POSTS[e.target.closest(".post").dataset.i];p.cm.push([ME.user,t]);p.open=true;renderFeed();toast("انضاف ردك")});
+$("#newPost").onclick=()=>{
+ let photo="";
+ $("#sheetBody").innerHTML=`<h2>NEW POST</h2><div class="ar">شارك صورة من Twisted Labs</div>
+  <div class="pick">
+   <label><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>صوّر الحين<input type="file" accept="image/*" capture="environment" class="pf"></label>
+   <label><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>من الصور<input type="file" accept="image/*" class="pf"></label>
+  </div>
+  <div class="prev" id="prev"><img alt=""></div>
+  <div class="field"><textarea id="pCap" rows="2" maxlength="200" placeholder="اكتب وصف (اختياري)"></textarea></div>
+  <div class="rulesbox">قبل ما تنشر: الصور لازم تكون من Twisted Labs أو عن الألعاب. ممنوع أي محتوى مسيء أو غير لائق أو صور لناس بدون إذنهم. المشرف يراجع كل منشور قبل ما ينزل.</div>
+  <button class="btn" id="pSend" disabled>أرسل للمراجعة</button>`;
+ $$(".pf").forEach(inp=>inp.onchange=e=>{const f=e.target.files[0];if(!f)return;photo=URL.createObjectURL(f);$("#prev img").src=photo;$("#prev").style.display="block";$("#pSend").disabled=false});
+ $("#pSend").onclick=()=>{
+  const post={mine:true,pend:true,time:"الحين",cap:$("#pCap").value.trim(),photo,likes:0,cm:[]};
+  POSTS.unshift(post);renderFeed();renderProfile();closeSheet();toast("انرسل للمشرف");
+  setTimeout(()=>{post.pend=false;renderFeed();toast("المشرف وافق، منشورك نزل!")},6000);
+ };
+ document.body.classList.add("sheet");
+};
+renderFeed();renderProfile();
 
 /* --- navigation --- */
 const TABS=["home","board"],PARENT={story:"about",roster:"about",trophies:"about"};
