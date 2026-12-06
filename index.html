@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000">
+<title>Twisted Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--card:#111;--card2:#1a1a1a;--line:#2a2a2a;--pink:#cf0e52;--pink2:#d91159;--txt:#fff;--mute:#a3a3a3;--gold:#f5c451;--silver:#cfd6dd;--bronze:#d08a5a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--txt);font-family:Tajawal,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;padding:calc(64px + env(safe-area-inset-top,0px)) 16px calc(90px + env(safe-area-inset-bottom,0px))}
+button,input{font:inherit;color:inherit;background:none;border:0}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.en{direction:ltr;unicode-bidi:isolate}
+
+/* top bar */
+.top{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:rgba(0,0,0,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;letter-spacing:.06em;color:var(--pink);direction:ltr}
+.brand img{height:24px;width:auto;display:block}
+.iconbtn{width:40px;height:40px;display:grid;place-items:center;border-radius:12px}
+.iconbtn:active{background:var(--card2)}
+
+/* pages */
+.page{display:none;max-width:640px;margin:0 auto;animation:in .25s ease}.page.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h1{font-size:40px;line-height:1.05;font-weight:800;direction:ltr;text-align:right;margin-top:10px;letter-spacing:.01em}
+h1 span{color:var(--pink)}
+.sub{color:var(--mute);margin:6px 0 20px;line-height:1.6}
+h2.sec{font-size:18px;font-weight:800;margin:26px 0 12px;display:flex;align-items:center;gap:8px}
+h2.sec::before{content:"";width:4px;height:18px;background:var(--pink);border-radius:2px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--mute);font-size:15px;padding:6px 0}
+.back svg{width:18px;height:18px}
+.tag{display:inline-block;font-size:12px;color:var(--pink);border:1px solid rgba(207,14,82,.4);border-radius:99px;padding:2px 10px;margin-bottom:4px}
+
+/* game grid */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gcard{position:relative;aspect-ratio:1/1;border-radius:18px;padding:14px;text-align:right;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;border:1px solid var(--line);background:radial-gradient(120% 90% at 100% 0%,rgba(207,14,82,.22),transparent 60%),var(--card)}
+.gcard:active{transform:scale(.98)}
+.gcard .ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(207,14,82,.14);color:var(--pink)}
+.gcard h3{font-size:19px;font-weight:800;direction:ltr;text-align:right;line-height:1.15}
+.gcard .ar{color:var(--mute);font-size:13px;margin-top:2px}
+.gcard .price{color:var(--pink);font-weight:800;font-size:14px;margin-top:8px}
+
+/* generic cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:28px 16px;text-align:center;color:var(--mute);line-height:1.8}
+.note{font-size:13px;color:var(--mute);text-align:center;margin-top:14px}
+.btn{display:block;width:100%;background:var(--pink);color:#000;font-weight:800;font-size:17px;border-radius:14px;padding:14px;text-align:center}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.btn:disabled{opacity:.45}
+
+/* chips */
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:0 -16px 14px;padding-inline:16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:14px;color:var(--mute);direction:ltr}
+.chip.on{background:var(--pink);border-color:var(--pink);color:#000;font-weight:700}
+
+/* leaderboard */
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;align-items:end;margin-bottom:16px}
+.pod{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
+.pod .av{width:48px;height:48px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;font-weight:800;font-size:18px;background:var(--card2);border:2px solid var(--line);direction:ltr}
+.pod.p1{padding-top:20px;border-color:rgba(245,196,81,.5)}.pod.p1 .av{border-color:var(--gold);width:58px;height:58px}
+.pod.p2 .av{border-color:var(--silver)}.pod.p3 .av{border-color:var(--bronze)}
+.pod .nm{font-weight:700;font-size:14px;direction:ltr}
+.pod .pt{color:var(--pink);font-weight:800;font-size:15px}
+.pod .rk{font-size:12px;color:var(--mute)}
+.lrow{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line)}
+.lrow:last-child{border-bottom:0}
+.lrow .n{width:24px;text-align:center;color:var(--mute);font-weight:700}
+.lrow .av{width:36px;height:36px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-weight:800;direction:ltr}
+.lrow .who{flex:1;min-width:0}
+.lrow .who b{display:block;direction:ltr;text-align:right}
+.lrow .who small{color:var(--mute);font-size:12px}
+.lrow .pt{color:var(--pink);font-weight:800}
+.rules{display:grid;gap:10px}
+.rule{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.rule .v{min-width:58px;text-align:center;font-weight:800;color:var(--pink);font-size:18px;direction:ltr}
+.rule p{line-height:1.5;font-size:15px}
+
+/* bottom nav */
+.nav{position:fixed;inset:auto 0 0;z-index:5;display:flex;background:rgba(0,0,0,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0 8px;color:var(--mute);font-size:13px}
+.nav button.on{color:var(--pink)}
+
+/* drawer */
+#scrim{position:fixed;inset:0;z-index:8;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .2s}
+#drawer{position:fixed;inset:0 0 0 auto;z-index:9;width:min(82%,320px);background:#0f0f0f;border-left:1px solid var(--line);padding:calc(18px + env(safe-area-inset-top,0px)) 14px 20px;transform:translateX(100%);transition:transform .25s;overflow-y:auto;direction:ltr;text-align:left}
+body.menu #scrim{opacity:1;pointer-events:auto}body.menu #drawer{transform:none}
+#drawer .dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#drawer .lbl{font-size:12px;letter-spacing:.12em;color:var(--mute);margin:18px 6px 6px;text-transform:uppercase}
+.mi{display:flex;align-items:center;gap:12px;width:100%;padding:13px 8px;font-size:17px;border-radius:12px;text-align:left}
+.mi:active{background:var(--card2)}
+.mi .chev{margin-left:auto;width:18px;height:18px;color:var(--mute);transition:transform .2s}
+.mi.open .chev{transform:rotate(180deg)}
+.mi .soon{margin-left:auto;font-size:11px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:2px 8px}
+.subm{display:none;margin:0 0 6px 36px;border-left:1px solid var(--line)}
+.subm.open{display:block}
+.subm button{display:block;width:100%;text-align:left;padding:10px 14px;font-size:15px;color:#ddd}
+
+/* tiles (About) */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{aspect-ratio:1/1;border-radius:18px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:14px;gap:8px;direction:ltr;text-align:left;position:relative}
+.tile svg{width:30px;height:30px;color:var(--pink);position:absolute;top:14px;left:14px}
+.tile b{font-size:17px}
+.tile small{color:var(--mute);font-size:12px;direction:rtl}
+.tile .soon{position:absolute;top:14px;right:14px;font-size:11px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:2px 8px}
+
+/* roster / trophies */
+.player{display:flex;gap:12px;align-items:flex-start}
+.player .av{width:52px;height:52px;border-radius:14px;background:var(--card2);border:1px dashed var(--line);display:grid;place-items:center;color:var(--mute);flex:none}
+.player h4{font-size:17px;direction:ltr;text-align:right}
+.player .role{color:var(--pink);font-size:13px}
+.ach{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ach span{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--mute)}
+.trophy{display:flex;gap:14px;align-items:center}
+.trophy .yr{flex:none;width:62px;height:62px;border-radius:16px;display:grid;place-items:center;font-weight:800;color:var(--gold);background:rgba(245,196,81,.08);border:1px solid rgba(245,196,81,.35);direction:ltr}
+.trophy h4{font-size:16px;margin-bottom:2px}
+.trophy p{color:var(--mute);font-size:13px;line-height:1.6}
+.timeline{border-right:2px solid var(--line);padding-right:16px;margin-right:6px}
+.tl{position:relative;padding-bottom:18px}
+.tl::before{content:"";position:absolute;right:-23px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--pink)}
+.tl b{color:var(--pink);direction:ltr;display:inline-block}
+.tl p{color:#ddd;line-height:1.7;margin-top:2px}
+
+/* challenges / vote */
+.ch{display:flex;gap:12px;align-items:center}
+.ch .pts{flex:none;width:58px;height:58px;border-radius:16px;background:rgba(207,14,82,.12);color:var(--pink);display:grid;place-items:center;font-weight:800;line-height:1.1;text-align:center;font-size:18px}
+.ch .pts small{display:block;font-size:11px;font-weight:500}
+.ch h4{font-size:16px;margin-bottom:2px}
+.ch p{color:var(--mute);font-size:13px;line-height:1.6}
+.ch .g{font-size:12px;color:var(--pink2);direction:ltr;display:inline-block}
+.opt{position:relative;display:block;width:100%;text-align:right;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;overflow:hidden;background:var(--card)}
+.opt .bar{position:absolute;inset:0 0 0 auto;background:rgba(207,14,82,.16);width:0;transition:width .5s}
+.opt .in{position:relative;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.opt b{direction:ltr}
+.opt small{color:var(--mute);display:block;font-size:12px}
+.opt .pc{font-weight:800;color:var(--pink);opacity:0}
+.voted .opt .pc{opacity:1}
+.opt.mine{border-color:var(--pink)}
+.countdown{display:flex;gap:8px;justify-content:center;margin:4px 0 18px}
+.countdown div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;text-align:center;min-width:56px}
+.countdown b{display:block;font-size:20px;direction:ltr}
+.countdown small{color:var(--mute);font-size:11px}
+
+/* sheet */
+#sheetScrim{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.65);opacity:0;pointer-events:none;transition:opacity .2s}
+#sheet{position:fixed;inset:auto 0 0;z-index:11;max-height:88vh;overflow-y:auto;background:#121212;border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .28s;max-width:640px;margin:0 auto}
+body.sheet #sheetScrim{opacity:1;pointer-events:auto}body.sheet #sheet{transform:none}
+.grab{width:42px;height:5px;border-radius:9px;background:#3a3a3a;margin:0 auto 14px}
+#sheet h2{font-size:28px;font-weight:800;direction:ltr;text-align:right}
+#sheet .ar{color:var(--mute)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.fact small{display:block;color:var(--mute);font-size:12px}
+.fact b{font-size:15px}
+.fact.wide{grid-column:1/-1}
+#sheet .desc{line-height:1.8;font-size:15px;color:#e6e6e6;margin-bottom:16px}
+.ptsbox{border:1px dashed rgba(207,14,82,.5);border-radius:14px;padding:12px 14px;margin-bottom:16px;font-size:14px;line-height:1.7}
+.ptsbox b{color:var(--pink)}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+.field input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:14px;color:var(--mute)}
+.seg button.on{border-color:var(--pink);color:var(--pink)}
+.status{text-align:center;padding:14px 4px}
+.status .ring{width:64px;height:64px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;border:2px solid var(--pink);color:var(--pink)}
+.status .ring svg{width:30px;height:30px}
+.status h3{font-size:20px;margin-bottom:6px}
+.status p{color:var(--mute);line-height:1.7}
+.spin{animation:spin 1.4s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:20;transform:translateX(-50%);background:var(--pink);color:#000;font-weight:700;padding:10px 20px;border-radius:99px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+#toast.show{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <button class="iconbtn" id="menuBtn" aria-label="القائمة"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <button class="brand" data-go="home" aria-label="الرئيسية">TWISTED LABS
+    <img src="logo.png" alt="Twisted Minds">
+  </button>
+</header>
+
+<main>
+  <!-- ========== الرئيسية: الألعاب ========== -->
+  <section id="home" class="page on">
+    <h1>GAMES<span>.</span></h1>
+    <p class="sub">ألعاب Twisted Labs في البوليفارد. اضغط على أي لعبة لتشوف تفاصيلها.</p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- ========== الليدر بورد ========== -->
+  <section id="board" class="page">
+    <h1>LEADERBOARD<span>.</span></h1>
+    <p class="sub">ترتيب اللاعبين حسب النقاط. <span class="tag">بيانات تجريبية</span></p>
+    <div class="chips" id="lbChips"></div>
+    <div class="podium" id="podium"></div>
+    <div class="card" id="lbList" style="padding:4px 12px"></div>
+    <h2 class="sec">كيف تجمع النقاط؟</h2>
+    <div class="rules" id="rulesShort"></div>
+  </section>
+
+  <!-- ========== About Twisted ========== -->
+  <section id="about" class="page">
+    <h1>ABOUT TWISTED<span>.</span></h1>
+    <p class="sub">كل شي عن Twisted Minds: القصة، اللاعبين، والبطولات.</p>
+    <div class="tiles">
+      <button class="tile" data-go="story"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h6M8 11h6"/></svg><b>Our Story</b><small>قصتنا</small></button>
+      <button class="tile" data-go="roster"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 6"/></svg><b>Roster</b><small>اللاعبين</small></button>
+      <button class="tile" data-go="trophies"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6"/></svg><b>Trophies &amp; Awards</b><small>البطولات</small></button>
+      <button class="tile soonbtn"><span class="soon">Soon</span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 12h2M9 11v2M15 11h.01M17 13h.01"/></svg><b>Matches</b><small>المباريات</small></button>
+      <button class="tile soonbtn"><span class="soon">Soon</span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><b>Gallery</b><small>الصور</small></button>
+      <button class="tile soonbtn"><span class="soon">Soon</span><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="3"/><path d="M4 20a6 6 0 0 1 10-4.5M18 14v6M15 17h6"/></svg><b>Join Us</b><small>انضم لنا</small></button>
+    </div>
+  </section>
+
+  <section id="story" class="page">
+    <button class="back" data-back><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>About Twisted</button>
+    <h1>OUR STORY<span>.</span></h1>
+    <p class="sub">من البداية لين اليوم.</p>
+    <div class="timeline" id="storyTl"></div>
+  </section>
+
+  <section id="roster" class="page">
+    <button class="back" data-back><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>About Twisted</button>
+    <h1>ROSTER<span>.</span></h1>
+    <p class="sub">لاعبين كل لعبة وإنجازاتهم.</p>
+    <div class="chips" id="rosterChips"></div>
+    <div id="rosterList"></div>
+  </section>
+
+  <section id="trophies" class="page">
+    <button class="back" data-back><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>About Twisted</button>
+    <h1>TROPHIES<span>.</span></h1>
+    <p class="sub">كل بطولة فازت فيها Twisted Minds.</p>
+    <div id="trophyList"></div>
+  </section>
+
+  <!-- ========== Community ========== -->
+  <section id="challenges" class="page">
+    <h1>WEEKLY<br>CHALLENGES<span>.</span></h1>
+    <p class="sub">تحديات الأسبوع، كل تحدي له نقاطه (من 15 إلى 20 نقطة).</p>
+    <div class="countdown" id="cd"></div>
+    <div id="chList"></div>
+  </section>
+
+  <section id="points" class="page">
+    <h1>POINTS<span>.</span></h1>
+    <p class="sub">نظام النقاط في Twisted Labs.</p>
+    <div class="rules" id="rulesFull"></div>
+    <h2 class="sec">كيف تنضاف نقاطك؟</h2>
+    <div class="timeline" id="flowTl"></div>
+  </section>
+
+  <section id="vote" class="page">
+    <h1>VOTE<span>.</span></h1>
+    <p class="sub">صوّت على المباراة الجاية اللي تبي تشوفها. <span class="tag">تجريبي</span></p>
+    <div id="voteBox"></div>
+    <p class="note" id="voteNote">صوت واحد لكل شخص</p>
+  </section>
+</main>
+
+<nav class="nav">
+  <button data-tab="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg>الألعاب</button>
+  <button data-tab="board"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg>الليدر بورد</button>
+</nav>
+
+<!-- ========== Menu (English) ========== -->
+<div id="scrim"></div>
+<aside id="drawer" aria-label="Menu">
+  <div class="dh">
+    <span class="brand">TWISTED LABS <img src="logo.png" alt=""></span>
+    <button class="iconbtn" id="closeMenu" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+
+  <div class="lbl">Explore</div>
+  <button class="mi" data-go="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Games</button>
+  <button class="mi" data-go="board"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18"/></svg>Leaderboard</button>
+  <button class="mi" data-go="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>About Twisted</button>
+
+  <button class="mi" id="commBtn"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2"/><path d="M3 19a6 6 0 0 1 12 0M15 19a4 4 0 0 1 6-3"/></svg>Community<svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+  <div class="subm" id="commSub">
+    <button data-go="challenges">Weekly Challenges</button>
+    <button data-go="points">Points System</button>
+    <button data-go="vote">Vote Next Match</button>
+    <button class="soonbtn">Community Feed</button>
+  </div>
+
+  <div class="lbl">Account</div>
+  <button class="mi soonbtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile<span class="soon">Soon</span></button>
+  <button class="mi soonbtn"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg>Store<span class="soon">Soon</span></button>
+
+  <div class="lbl">Help</div>
+  <button class="mi soonbtn"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 6l8 7 8-7"/></svg>Contact</button>
+  <button class="mi soonbtn"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Location</button>
+  <button class="mi soonbtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>Settings</button>
+</aside>
+
+<!-- ========== Game sheet ========== -->
+<div id="sheetScrim"></div>
+<div id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="sheetBody"></div></div>
+<div id="toast">قريبًا</div>
+
+<script>
+/* =========================================================
+   البيانات — عدّلي هنا فقط
+   ========================================================= */
+
+// الألعاب (حقيقية من دليل Twisted Games)
+const GAMES=[
+ {id:"doors",name:"The Doors",ar:"7 غرف مترابطة",price:"49 ريال",unit:"للشخص",time:"15 دقيقة",players:"1 إلى 6 لاعبين",icon:"door",
+  desc:"أسئلة بفئات يختارها الفريق قبل الدخول. الفوز بإنهاء الغرف السبع قبل نهاية الوقت."},
+ {id:"escape",name:"Escape Room",ar:"3 غرف مترابطة",price:"49 ريال",unit:"للشخص",time:"20 دقيقة",players:"1 إلى 5 لاعبين",icon:"key",once:true,
+  desc:"ثيم مرعب: تشبيك أسلاك، كودين، وأزرار. معكم لاسلكي لطلب تلميح."},
+ {id:"console",name:"Console Area",ar:"أريا الكونسول",price:"20 ريال",unit:"للساعة",time:"ساعة كحد أدنى",players:"أكثر من لاعب على نفس الجهاز",icon:"pad",
+  desc:"أجهزة PlayStation وجهاز ألعاب الطيبين القديمة. العب على أي جهاز متاح."},
+ {id:"nintendo",name:"Nintendo",ar:"نينتندو",price:"من 20 ريال",unit:"",time:"ربع ساعة 20 / نص ساعة 30",players:"",icon:"switch",
+  desc:"اختر ربع ساعة أو نص ساعة."},
+ {id:"pc",name:"PC",ar:"غرفة الجيمينج سنتر",price:"10 ريال",unit:"للساعة",time:"ساعة كحد أدنى",players:"10 أجهزة",icon:"pc",
+  desc:"جهاز لكل شخص، وألعاب كثيرة وحسابات جاهزة من Twisted Minds. تقدر تاخذ يد سوني."},
+ {id:"champion",name:"Champion Test",ar:"3 ألعاب",price:"39 ريال",unit:"للشخص",time:"كل لعبة مرة وحدة",players:"من عمر 10 سنوات",icon:"bolt",
+  desc:"Reaction Sticks و Mind Racer و Twall."},
+ {id:"drift",name:"Drift Simulator",ar:"محاكاة درفت",price:"39 ريال",unit:"لنص ساعة",time:"نص ساعة كحد أدنى",players:"من عمر 7 سنوات · 4 أجهزة",icon:"wheel",
+  desc:"لعب حر، والجهاز يشيل شخص واحد."},
+ {id:"formula",name:"Formula Simulator",ar:"محاكاة فورمولا",price:"55 ريال",unit:"",time:"حوالي 20 دقيقة",players:"من عمر 11 سنة · 3 أجهزة",icon:"flag",
+  desc:"3 أجهزة مربوطة في سباق واحد، كل جهاز لاعب. 4 جولات والفوز لأسرع لفة."}
+];
+
+// نظام النقاط
+const RULES=[
+ ["+10","لكل لعبة تلعبها"],
+ ["+50","إذا كسرت أي ريكورد"],
+ ["15–20","لكل تحدي أسبوعي (حسب التحدي)"],
+ ["×1","الـ Escape Room نقاطها تنحسب مرة وحدة بس لكل لاعب"]
+];
+
+// ليدر بورد تجريبي — [الاسم، النقاط الكلية، عدد الألعاب، {نقاط كل لعبة}]
+const PLAYERS=[
+ ["Nova",420,24,{doors:60,escape:10,formula:120,drift:80,champion:90,pc:60}],
+ ["Shadow",365,19,{doors:110,escape:10,formula:70,drift:40,champion:135}],
+ ["Raad",310,17,{doors:50,escape:10,formula:160,drift:50,pc:40}],
+ ["Lulu",255,15,{doors:80,escape:10,champion:85,console:40,nintendo:40}],
+ ["Faisal_7",220,12,{formula:110,drift:90,escape:10,pc:10}],
+ ["Mira",180,11,{doors:60,champion:70,escape:10,nintendo:40}],
+ ["Ziyad",150,9,{drift:90,console:30,pc:30}],
+ ["Haya",120,8,{doors:40,escape:10,champion:70}]
+];
+
+// قصتنا — حطّي معلوماتكم الحقيقية هنا
+const STORY=[
+ ["2021","البداية: تأسيس Twisted Minds. (اكتبي القصة هنا)"],
+ ["2022","محطة مهمة في مسيرة الفريق. (تفاصيل)"],
+ ["2023","أول بطولة كبيرة. (تفاصيل)"],
+ ["2024","توسع الفريق ودخول ألعاب جديدة. (تفاصيل)"],
+ ["2025","افتتاح Twisted Labs في البوليفارد. (تفاصيل)"]
+];
+
+// الروستر — لكل لعبة لاعبينها. غيّري الأسماء والإنجازات
+const ROSTER={
+ "Overwatch":[
+   ["Player 1","Tank",["إنجاز 1","إنجاز 2"]],
+   ["Player 2","Damage",["إنجاز 1"]],
+   ["Player 3","Damage",["إنجاز 1","إنجاز 2"]],
+   ["Player 4","Support",["إنجاز 1"]],
+   ["Player 5","Support",["إنجاز 1"]]
+ ],
+ "Game 2":[["Player 1","Role",["إنجاز 1"]],["Player 2","Role",["إنجاز 1"]]],
+ "Game 3":[["Player 1","Role",["إنجاز 1"]]]
+};
+
+// البطولات — [السنة، اسم البطولة، التفاصيل]
+const TROPHIES=[
+ ["2025","اسم البطولة","اللعبة · المركز · تفاصيل الفوز"],
+ ["2024","اسم البطولة","اللعبة · المركز · تفاصيل الفوز"],
+ ["2024","اسم البطولة","اللعبة · المركز · تفاصيل الفوز"],
+ ["2023","اسم البطولة","اللعبة · المركز · تفاصيل الفوز"]
+];
+
+// تحديات الأسبوع — [النقاط، العنوان، الوصف، اللعبة]
+const CHALLENGES=[
+ [20,"خلّص The Doors بأقل من 12 دقيقة","سجّل وقتك عند الـ Game Master بعد ما تخلص.","The Doors"],
+ [15,"لفة تحت الدقيقة","حقق لفة أسرع من 1:00 في الفورمولا.","Formula Simulator"],
+ [15,"العب 3 ألعاب مختلفة","في نفس الأسبوع، أي 3 ألعاب.","Any"],
+ [20,"اكسر ريكورد الـ Reaction Sticks","أعلى نتيجة هذا الأسبوع تاخذ النقاط.","Champion Test"]
+];
+
+// التصويت — [المباراة، التفاصيل، أصوات تجريبية]
+const VOTE=[
+ ["Twisted Minds vs Team A","Overwatch",48],
+ ["Twisted Minds vs Team B","Game 2",31],
+ ["Twisted Minds vs Team C","Game 3",21]
+];
+
+/* =========================================================
+   الكود
+   ========================================================= */
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const ICONS={
+ door:'<path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M3 21h18M14 12h.01"/>',
+ key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>',
+ pad:'<path d="M6 8h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.4 1.8L15 13H9l-1.6 1.8A3 3 0 0 1 2 13v-1a4 4 0 0 1 4-4zM7 11v3M5.5 12.5h3M16 12h.01M18 11h.01"/>',
+ switch:'<rect x="3" y="4" width="7" height="16" rx="3"/><rect x="14" y="4" width="7" height="16" rx="3"/><circle cx="6.5" cy="9" r="1"/><circle cx="17.5" cy="15" r="1"/>',
+ pc:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+ bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+ wheel:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 14v7M10 12H3M14 12h7"/>',
+ flag:'<path d="M5 21V4M5 4h12l-2 4 2 4H5"/>'
+};
+const ico=k=>`<svg viewBox="0 0 24 24">${ICONS[k]||""}</svg>`;
+
+/* --- toast --- */
+let tt;function toast(m="قريبًا"){const e=$("#toast");e.textContent=m;e.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("show"),1600)}
+
+/* --- games grid --- */
+$("#grid").innerHTML=GAMES.map(g=>`<button class="gcard" data-game="${g.id}">
+ <div class="ico">${ico(g.icon)}</div>
+ <div><h3>${g.name}</h3><div class="ar">${g.ar}</div><div class="price">${g.price} ${g.unit?`<small style="font-weight:500;color:var(--mute)">${g.unit}</small>`:""}</div></div>
+</button>`).join("");
+$("#grid").addEventListener("click",e=>{const c=e.target.closest(".gcard");if(c)openGame(c.dataset.game)});
+
+/* --- game sheet + submit result (QR flow demo) --- */
+function openGame(id){
+ const g=GAMES.find(x=>x.id===id);if(!g)return;
+ $("#sheetBody").innerHTML=`
+  <h2>${g.name}</h2><div class="ar">${g.ar}</div>
+  <div class="facts">
+   <div class="fact"><small>السعر</small><b>${g.price} ${g.unit}</b></div>
+   <div class="fact"><small>المدة</small><b>${g.time}</b></div>
+   ${g.players?`<div class="fact wide"><small>اللاعبين</small><b>${g.players}</b></div>`:""}
+  </div>
+  <p class="desc">${g.desc}</p>
+  <div class="ptsbox">تكسب <b>+10 نقاط</b> لما تلعبها، و<b>+50</b> إذا كسرت الريكورد.${g.once?"<br>نقاط هذي اللعبة تنحسب <b>مرة وحدة بس</b>.":""}</div>
+  <p class="note">لتسجيل نقاطك امسح الباركود اللي عند اللعبة بعد ما تخلص.</p>`;
+ document.body.classList.add("sheet");
+ history.replaceState(null,"","#game="+id);
+}
+function closeSheet(){document.body.classList.remove("sheet");if(location.hash.startsWith("#game="))history.replaceState(null,"","#"+cur)}
+$("#sheetScrim").onclick=closeSheet;
+
+/* --- leaderboard --- */
+let lbGame="all";
+$("#lbChips").innerHTML=`<button class="chip on" data-g="all">All</button>`+GAMES.map(g=>`<button class="chip" data-g="${g.id}">${g.name}</button>`).join("");
+$("#lbChips").onclick=e=>{const c=e.target.closest(".chip");if(!c)return;$$("#lbChips .chip").forEach(x=>x.classList.remove("on"));c.classList.add("on");lbGame=c.dataset.g;renderLB()};
+function renderLB(){
+ const rows=PLAYERS.map(p=>({n:p[0],pts:lbGame==="all"?p[1]:(p[3][lbGame]||0),games:p[2]})).filter(r=>r.pts>0).sort((a,b)=>b.pts-a.pts);
+ if(!rows.length){$("#podium").innerHTML="";$("#lbList").innerHTML=`<div class="empty" style="border:0">ما فيه نقاط في هذي اللعبة للحين. كن أول واحد!</div>`;return}
+ const av=n=>n[0].toUpperCase();
+ const pod=(r,i)=>r?`<div class="pod p${i+1}"><div class="av">${av(r.n)}</div><div class="nm">${r.n}</div><div class="pt">${r.pts}</div><div class="rk">#${i+1}</div></div>`:"<div></div>";
+ $("#podium").innerHTML=pod(rows[1],1)+pod(rows[0],0)+pod(rows[2],2);
+ const rest=rows.slice(3);
+ $("#lbList").style.display=rest.length?"":"none";
+ $("#lbList").innerHTML=rest.map((r,i)=>`<div class="lrow"><span class="n">${i+4}</span><span class="av">${av(r.n)}</span><span class="who"><b>${r.n}</b><small>${r.games} لعبة</small></span><span class="pt">${r.pts}</span></div>`).join("");
+}
+renderLB();
+const ruleHTML=RULES.map(r=>`<div class="rule"><span class="v">${r[0]}</span><p>${r[1]}</p></div>`).join("");
+$("#rulesShort").innerHTML=ruleHTML;
+$("#rulesFull").innerHTML=ruleHTML+`<div class="rule"><span class="v">#</span><p>بروفايلك يحسب عدد الألعاب اللي لعبتها</p></div>`;
+$("#flowTl").innerHTML=[
+ ["1","خلّص اللعبة"],
+ ["2","امسح الباركود اللي عند اللعبة وسجّل نتيجتك"],
+ ["3","الـ Game Master يوصله الطلب على الآيباد ويوافق أو يرفض"],
+ ["4","بعد الموافقة تنضاف نقاطك وتطلع في الليدر بورد"]
+].map(s=>`<div class="tl"><b>${s[0]}</b><p>${s[1]}</p></div>`).join("");
+
+/* --- about pages --- */
+$("#storyTl").innerHTML=STORY.map(s=>`<div class="tl"><b>${s[0]}</b><p>${s[1]}</p></div>`).join("");
+const rosterKeys=Object.keys(ROSTER);let rk=rosterKeys[0];
+$("#rosterChips").innerHTML=rosterKeys.map((k,i)=>`<button class="chip${i?"":" on"}" data-k="${k}">${k}</button>`).join("");
+$("#rosterChips").onclick=e=>{const c=e.target.closest(".chip");if(!c)return;$$("#rosterChips .chip").forEach(x=>x.classList.remove("on"));c.classList.add("on");rk=c.dataset.k;renderRoster()};
+function renderRoster(){$("#rosterList").innerHTML=ROSTER[rk].map(p=>`<div class="card player">
+ <div class="av"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+ <div><h4>${p[0]}</h4><div class="role en">${p[1]}</div><div class="ach">${p[2].map(a=>`<span>${a}</span>`).join("")}</div></div></div>`).join("")}
+renderRoster();
+$("#trophyList").innerHTML=TROPHIES.map(t=>`<div class="card trophy"><div class="yr">${t[0]}</div><div><h4>${t[1]}</h4><p>${t[2]}</p></div></div>`).join("");
+
+/* --- challenges --- */
+$("#chList").innerHTML=CHALLENGES.map(c=>`<div class="card ch"><div class="pts">+${c[0]}<small>نقطة</small></div><div><span class="g">${c[3]}</span><h4>${c[1]}</h4><p>${c[2]}</p></div></div>`).join("");
+function tick(){ // ينتهي الأسبوع يوم الخميس 11:59 م
+ const n=new Date(),end=new Date(n);end.setDate(n.getDate()+((4-n.getDay()+7)%7));end.setHours(23,59,59,0);
+ let s=Math.max(0,(end-n)/1000|0);const d=s/86400|0;s%=86400;const h=s/3600|0;s%=3600;const m=s/60|0;
+ $("#cd").innerHTML=[[d,"يوم"],[h,"ساعة"],[m,"دقيقة"]].map(x=>`<div><b>${x[0]}</b><small>${x[1]}</small></div>`).join("");
+}
+tick();setInterval(tick,30000);
+
+/* --- vote --- */
+let myVote=null;
+function renderVote(){
+ const total=VOTE.reduce((a,v)=>a+v[2],0);
+ $("#voteBox").className=myVote!==null?"voted":"";
+ $("#voteBox").innerHTML=VOTE.map((v,i)=>{const pc=Math.round(v[2]/total*100);return `<button class="opt${myVote===i?" mine":""}" data-i="${i}">
+  <span class="bar" style="width:${myVote!==null?pc:0}%"></span>
+  <span class="in"><span><b>${v[0]}</b><small>${v[1]}</small></span><span class="pc">${pc}%</span></span></button>`}).join("");
+ $("#voteNote").textContent=myVote!==null?`شكرًا! صوتك انحسب · ${total} صوت`:"صوت واحد لكل شخص";
+}
+$("#voteBox").onclick=e=>{const o=e.target.closest(".opt");if(!o||myVote!==null)return;myVote=+o.dataset.i;VOTE[myVote][2]++;renderVote()};
+renderVote();
+
+/* --- navigation --- */
+const TABS=["home","board"],PARENT={story:"about",roster:"about",trophies:"about"};
+let cur="home";
+function go(p,push=true){
+ if(!document.getElementById(p))p="home";
+ cur=p;
+ $$(".page").forEach(x=>x.classList.toggle("on",x.id===p));
+ $$(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===p));
+ document.body.classList.remove("menu");
+ if(push)history.pushState(null,"","#"+p);
+ scrollTo(0,0);
+}
+$$(".nav button").forEach(b=>b.onclick=()=>go(b.dataset.tab));
+document.addEventListener("click",e=>{
+ const t=e.target.closest("[data-go]");if(t){e.preventDefault();go(t.dataset.go);return}
+ if(e.target.closest("[data-back]")){go(PARENT[cur]||"home");return}
+ if(e.target.closest(".soonbtn")){document.body.classList.remove("menu");toast("قريبًا")}
+});
+const toggleMenu=()=>document.body.classList.toggle("menu");
+$("#menuBtn").onclick=toggleMenu;$("#scrim").onclick=toggleMenu;$("#closeMenu").onclick=toggleMenu;
+$("#commBtn").onclick=()=>{$("#commBtn").classList.toggle("open");$("#commSub").classList.toggle("open")};
+
+// روابط الـ QR: ‎#game=doors‎ يفتح اللعبة مباشرة، ‎#board‎ يفتح الليدر بورد...
+function fromHash(){
+ const h=location.hash.slice(1);
+ if(h.startsWith("game=")){go("home",false);openGame(h.slice(5))}
+ else{document.body.classList.remove("sheet");go(h||"home",false)}
+}
+addEventListener("popstate",fromHash);
+addEventListener("keydown",e=>{if(e.key==="Escape"){closeSheet();document.body.classList.remove("menu")}});
+fromHash();
+</script>
+</body>
+</html>
